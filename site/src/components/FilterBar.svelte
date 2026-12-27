@@ -32,7 +32,7 @@
     <a
       class="dl" href="{REPO}/tree/trunk/mods/GolfBallReset"
       title="Puts a lost ball back where you hit it, and saves your scores. Needs UE4SS."
-    >⛳ Get the GolfBallReset mod</a>
+    >⛳ Get the Golf Heaven Helper mod</a>
   {/if}
   <div class="filters">
     <div class="chips" role="group" aria-label="Item type">

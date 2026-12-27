@@ -21,7 +21,7 @@
   <FilterBar />
   <Items />
   <footer class="foot">
-    <a href="{REPO}/tree/trunk/mods/GolfBallReset">GolfBallReset mod: reset a lost golf ball, save your scores</a>
+    <a href="{REPO}/tree/trunk/mods/GolfBallReset">Golf Heaven Helper mod: reset a lost golf ball, save your scores</a>
     <a href={REPO}>Source on GitHub</a>
     <span>Unofficial and fan-made.</span>
   </footer>
