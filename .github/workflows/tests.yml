@@ -10,7 +10,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  GolfBallReset:
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # checks its own output: every save parses back the same and holds no player ID
+      - run: python3 ../tools/checkpoint-saves/generate.py
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install chromium-headless-shell
+      - run: npm run test:page
+  golf-ball-reset:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -20,9 +38,3 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: lua5.1 tests/reset_test.lua
       - run: lua5.1 tests/scores_test.lua
-  checkpoint-saves:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      # checks its own output: every save parses back the same and holds no player ID
-      - run: python3 tools/checkpoint-saves/generate.py

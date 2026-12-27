@@ -1,4 +1,4 @@
-"""Generate the RV There Yet? checkpoint saves: saves/NAME.zip for the page, dist/ for the release.
+"""Generate the RV There Yet? checkpoint saves: site/public/saves/NAME.zip for the page, dist/ for the release.
 
     python tools/checkpoint-saves/generate.py     (Python 3.10+, no dependencies)
 
@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ALL = ROOT / 'dist' / 'rv-checkpoint-saves.zip'  # release asset, not committed
-EACH = ROOT / 'saves'  # one zip per save and per map, linked from the page
+EACH = ROOT / 'site' / 'public' / 'saves'  # one zip per save and per map, linked from the page
 # code, level asset, last checkpoint index (from the BP_CheckPoint actors in each map)
 MAPS = [('MV', 'RideMap', 17), ('YB', 'SnowLevel', 14), ('SB', 'JungleLevel', 22)]
 INT = ('IntProperty', [])

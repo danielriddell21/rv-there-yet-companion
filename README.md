@@ -30,9 +30,31 @@ Golf Heaven isn't included, but the [GolfBallReset mod](mods/GolfBallReset/) can
 
 - Starting at a checkpoint may unlock its "reach checkpoint" achievement if you don't have it yet.
 - The saves contain no player data and don't touch `PlayerProgression--1.sav`, which holds your unlocks.
-- `tools/checkpoint-saves/generate.py` rebuilds `saves/` (the page downloads) and the full zip.
+- `tools/checkpoint-saves/generate.py` builds the page's downloads and the full zip.
 - Unofficial and fan-made. Use at your own risk.
 
 ## Development
 
-The tracker is a single static page (`index.html`) with no build step. Open it locally or serve the folder with any static server. A push to `trunk` runs the tests (`.github/workflows/tests.yml`), and when they pass, `deploy-site.yml` beside it puts the page and `saves/` on GitHub Pages. GolfBallReset has its own [README](mods/GolfBallReset/README.md#development).
+| Folder | What it is |
+|---|---|
+| `site/` | The tracker: Svelte 5 and TypeScript, built with Vite |
+| `mods/GolfBallReset/` | The golf mod, with its own [README](mods/GolfBallReset/README.md#development) |
+| `tools/checkpoint-saves/` | Makes the checkpoint saves |
+
+The site needs Node 22.18 or newer, and Python 3.10 or newer for the saves:
+
+```
+python tools/checkpoint-saves/generate.py   # the downloads, once
+cd site
+npm ci
+npm run dev         # the site on your computer, updating as you save
+npm run check       # types
+npm test            # the save reader and the maps
+npm run build       # what goes live, in site/dist/, then: npm run test:page
+```
+
+A push to `trunk` runs every test (`.github/workflows/tests.yml`). When they pass, `deploy-site.yml` beside it builds the site and puts it on GitHub Pages.
+
+## License
+
+The code is [MIT](LICENSE). The 3D models, names and map data in `site/public/models/` and `site/src/data/` come from *RV There Yet?* and belong to its makers, so the license doesn't cover them.

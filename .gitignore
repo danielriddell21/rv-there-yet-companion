@@ -1,2 +1,5 @@
 dist/
+node_modules/
 __pycache__/
+# built by tools/checkpoint-saves/generate.py
+site/public/saves/

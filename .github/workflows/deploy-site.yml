@@ -1,6 +1,6 @@
 name: Deploy site
 
-# Puts the site on GitHub Pages after a push to trunk, once its tests pass. Settings, Pages, Source has to be "GitHub Actions".
+# Builds the site and puts it on GitHub Pages after a push to trunk, once its tests pass. Settings, Pages, Source has to be "GitHub Actions".
 # Started by hand it doesn't wait for the tests.
 on:
   workflow_run:
@@ -27,10 +27,17 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: mkdir dist && cp -r index.html saves dist/
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: python3 tools/checkpoint-saves/generate.py
+      - run: npm ci --ignore-scripts
+        working-directory: site
+      - run: npm run build
+        working-directory: site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site/dist
       - id: pages
         uses: actions/deploy-pages@v5
