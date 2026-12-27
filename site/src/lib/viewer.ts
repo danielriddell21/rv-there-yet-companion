@@ -12,7 +12,7 @@ const TAPE_COLOUR: Record<string, number> = {
   Austin: 0xd4572a, Tom: 0x2a7a73, Archibald: 0xe2a92f, 'Old tape': 0x8a6a45, Audiobook: 0x7a4f9a, Music: 0x2f3b45,
 };
 
-const bytes = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+const bytes = (s: string) => Uint8Array.from(atob(s), c => c.codePointAt(0)!).buffer;
 /** The colours were picked on an older three.js, which took them as they are */
 const colour = (hex: number) => new Color().setHex(hex, LinearSRGBColorSpace);
 /** Same for the strength of a light, which was worth π times more */

@@ -10,9 +10,13 @@ import { fakeSave } from './fake-save.mjs';
 
 const BASE = '/rv-there-yet-companion/', DIST = path.resolve(import.meta.dirname, '../dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+// every address the site has, and its file. Anything else is a 404
+const files = new Map(fs.readdirSync(DIST, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+  .map(f => path.join(f.parentPath, f.name)).map(f => [BASE + path.relative(DIST, f).replaceAll(path.sep, '/'), f]));
+files.set(BASE, path.join(DIST, 'index.html'));
 const server = http.createServer((q, r) => {
-  const name = q.url.startsWith(BASE) ? q.url.slice(BASE.length) || 'index.html' : '', file = path.join(DIST, name);
-  if (!name || !fs.existsSync(file)) return r.writeHead(404).end();
+  const file = files.get(q.url);
+  if (!file) return r.writeHead(404).end();
   r.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' }).end(fs.readFileSync(file));
 });
 await new Promise(ok => { server.listen(0, '127.0.0.1', ok); });

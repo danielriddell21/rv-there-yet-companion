@@ -11,7 +11,7 @@ const [mabutts, snow, jungle, golf] = MAPS;
 test('every item has a name, a model, and stops that exist', () => {
   for (const map of MAPS) for (const item of map.items) {
     const model = item.type === 'tape' ? 'SM_MixTape_01' : item.id;
-    assert.doesNotMatch(item.name, /^SM_|_/, item.id);
+    assert.doesNotMatch(item.name, /_/, item.id);
     assert.ok(fs.existsSync(new URL(`../public/models/${model}.json`, import.meta.url)), model);
     assert.ok(item.stops.every(s => stopExists(map, s)), item.id);
     assert.ok(item.spots.every(s => item.stops.includes(s.stop)), item.id);

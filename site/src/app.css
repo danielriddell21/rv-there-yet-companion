@@ -1,11 +1,10 @@
-:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
 
 /* Layout: a road-trip overworld. Road-sign map tabs, then the map itself (a winding road through every checkpoint), then a filter bar and the item shelf for whatever stop is picked. */
 :root{
+  color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#e7eee9; --panel:#f8faf6; --ink:#1d2827; --muted:#5a6b68; --line:#c9d6cf;
   --rust:#d4572a; --mustard:#e2a92f; --teal:#2a7a73; --teal-soft:#d3e8e3;
   --go:#3d8a3e; --go-soft:#dcebd5; --amber:#e2a02a; --amber-soft:#f8e7c4; --grey:#a9b2ae; --grey-soft:#e3e7e5;
@@ -43,7 +42,7 @@ img{max-width:100%}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 .wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px;display:flex;flex-direction:column;gap:18px}
 h1,h2,h3{text-wrap:balance;margin:0}
 button,input{font:inherit;color:inherit}

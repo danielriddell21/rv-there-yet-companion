@@ -5,34 +5,40 @@ import type { GameMap, Item } from './catalogue.ts';
 export type Progress = { tokens: Set<string>; cps: Record<string, number>; file: string };
 export type StopState = { state: 'found' | 'missing' | 'ahead'; got: number; total: number };
 
-const LEVEL = [...'Level.'].map(c => c.charCodeAt(0));
+const LEVEL = [...'Level.'].map(c => c.codePointAt(0));
+const text = (bytes: Uint8Array) => String.fromCodePoint(...bytes);
 
-function readSav(buffer: ArrayBuffer) {
-  const bytes = new Uint8Array(buffer), text = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
-  if (text(0, 4) !== 'GVAS') throw new Error('That isn’t an RV There Yet? save. Pick PlayerProgression--1.sav.');
-
+/** Every run of four or more plain characters */
+function readTokens(bytes: Uint8Array) {
   const tokens = new Set<string>();
   let run = '';
   for (const b of bytes) {
-    if (b >= 32 && b < 127) run += String.fromCharCode(b);
+    if (b >= 32 && b < 127) run += String.fromCodePoint(b);
     else {
       if (run.length >= 4) tokens.add(run);
       run = '';
     }
   }
+  return tokens;
+}
 
-  // a "Level.…" tag is followed by the string "None" (its length, 5, comes first) and then the furthest checkpoint
-  const cps: Record<string, number> = {}, view = new DataView(buffer);
+/** The checkpoint of the "Level.…" tag that starts at `from`. The tag is followed by the string "None" (its length, 5, comes first) and then the furthest checkpoint */
+function readCheckpoint(bytes: Uint8Array, from: number): [tag: string, checkpoint: number] | null {
+  const end = bytes.indexOf(0, from), p = end + 1;
+  if (end < 0 || p + 13 > bytes.length) return null;
+  const view = new DataView(bytes.buffer), n = view.getInt32(p + 9, true);
+  if (view.getInt32(p, true) !== 5 || text(bytes.subarray(p + 4, p + 8)) !== 'None' || n < 0 || n >= 1000) return null;
+  return [text(bytes.subarray(from, end)), n];
+}
+
+function readSav(buffer: ArrayBuffer) {
+  const bytes = new Uint8Array(buffer), cps: Record<string, number> = {};
+  if (text(bytes.subarray(0, 4)) !== 'GVAS') throw new Error('That isn’t an RV There Yet? save. Pick PlayerProgression--1.sav.');
   for (let i = 0; i < bytes.length - LEVEL.length; i++) {
-    if (!LEVEL.every((c, j) => bytes[i + j] === c)) continue;
-    let end = i;
-    while (end < bytes.length && bytes[end] !== 0) end++;
-    const p = end + 1;
-    if (p + 13 > bytes.length || view.getInt32(p, true) !== 5 || text(p + 4, p + 8) !== 'None') continue;
-    const n = view.getInt32(p + 9, true);
-    if (n >= 0 && n < 1000) cps[text(i, end)] = n;
+    const found = LEVEL.every((c, j) => bytes[i + j] === c) && readCheckpoint(bytes, i);
+    if (found) cps[found[0]] = found[1];
   }
-  return { tokens, cps };
+  return { tokens: readTokens(bytes), cps };
 }
 
 /** A save turned into JSON by another tool */
@@ -55,7 +61,7 @@ function readJson(text: string) {
 }
 
 export function readSave(buffer: ArrayBuffer, file: string): Progress {
-  const first = String.fromCharCode(new Uint8Array(buffer)[0] ?? 0);
+  const first = text(new Uint8Array(buffer).subarray(0, 1));
   const read = first === '{' || first === '[' ? readJson(new TextDecoder().decode(buffer)) : readSav(buffer);
   return { ...read, file };
 }
