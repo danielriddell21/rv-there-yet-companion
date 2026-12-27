@@ -1,10 +1,10 @@
-# RV There Yet? Collectibles
+# RV There Yet? Companion
 
-A collectibles tracker for *RV There Yet?* — every hat, pair of glasses and cassette tape, placed on a road-trip map at the checkpoint or stretch of road where you'll find it.
+Unofficial tools for *RV There Yet?*. The main one is a collectibles tracker — every hat, pair of glasses and cassette tape, placed on a road-trip map at the checkpoint or stretch of road where you'll find it.
 
 Also here: the [golf helper](golf-helper/), a small mod for Golf Heaven that resets a lost ball and saves your scores.
 
-**Live:** https://danielriddell21.github.io/rv-there-yet-collectibles/
+**Live:** https://danielriddell21.github.io/rv-there-yet-companion/
 
 ## Using it
 
@@ -18,7 +18,7 @@ The save is read entirely in your browser and never uploaded.
 
 ## Checkpoint saves
 
-Pick a stop on the map and use the download button in the bar below it. With "All checkpoints" selected, it downloads every save for that map. For all three maps at once: **[rv-checkpoint-saves.zip](https://github.com/danielriddell21/rv-there-yet-collectibles/releases/download/v1.1.0/rv-checkpoint-saves.zip)**. There are 56 run saves, one per checkpoint (CP00 is the start), each with the RV stocked with 49 kinds of item: tools, food and drink, supplies and roof gear. Nitroglycerin, treasure, crates, sunbeds, boats, tapes and golf gear aren't included.
+Pick a stop on the map and use the download button in the bar below it. With "All checkpoints" selected, it downloads every save for that map. For all three maps at once: **[rv-checkpoint-saves.zip](https://github.com/danielriddell21/rv-there-yet-companion/releases/download/v1.1.0/rv-checkpoint-saves.zip)**. There are 56 run saves, one per checkpoint (CP00 is the start), each with the RV stocked with 49 kinds of item: tools, food and drink, supplies and roof gear. Nitroglycerin, treasure, crates, sunbeds, boats, tapes and golf gear aren't included.
 
 | Map | Saves |
 |---|---|

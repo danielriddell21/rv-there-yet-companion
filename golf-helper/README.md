@@ -2,9 +2,9 @@
 
 A small mod for Golf Heaven in *RV There Yet?* — get a lost ball back, and pick a round up again after a crash.
 
-**Download:** [GolfBallReset-v0.2.1.zip](https://github.com/danielriddell21/rv-there-yet-collectibles/releases/download/golf-v0.2.1/GolfBallReset-v0.2.1.zip)
+**Download:** [GolfBallReset-v0.2.1.zip](https://github.com/danielriddell21/rv-there-yet-companion/releases/download/golf-v0.2.1/GolfBallReset-v0.2.1.zip)
 
-**See also:** the [collectibles map](https://danielriddell21.github.io/rv-there-yet-collectibles/), with every hat, pair of glasses and tape, plus a stocked save for each checkpoint on the other three maps.
+**See also:** the [collectibles map](https://danielriddell21.github.io/rv-there-yet-companion/), with every hat, pair of glasses and tape, plus a stocked save for each checkpoint on the other three maps.
 
 ## Using it
 
