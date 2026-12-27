@@ -1,0 +1,36 @@
+name: Deploy site
+
+# Puts the site on GitHub Pages after a push to trunk, once its tests pass. Settings, Pages, Source has to be "GitHub Actions".
+# Started by hand it doesn't wait for the tests.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+    branches: [trunk]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # the commit that was tested has to be the newest one, so running old tests again never puts an old version back
+    if: github.ref == 'refs/heads/trunk' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha))
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir dist && cp -r index.html saves dist/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v5

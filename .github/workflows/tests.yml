@@ -1,0 +1,28 @@
+name: Tests
+
+on: push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golf-helper:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mods/golf-helper
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: lua5.1 tests/reset_test.lua
+      - run: lua5.1 tests/scores_test.lua
+  checkpoint-saves:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # checks its own output: every save parses back the same and holds no player ID
+      - run: python3 tools/checkpoint-saves/generate.py
