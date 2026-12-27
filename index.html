@@ -234,7 +234,7 @@ button{cursor:pointer}
   <div id="items"></div>
 
   <footer class="foot">
-    <a href="https://github.com/danielriddell21/rv-there-yet-golf-helper">Golf helper mod: reset a lost ball, save your scores</a>
+    <a href="https://github.com/danielriddell21/rv-there-yet-collectibles/tree/trunk/golf-helper">Golf helper mod: reset a lost ball, save your scores</a>
     <a href="https://github.com/danielriddell21/rv-there-yet-collectibles">Source on GitHub</a>
     <span>Unofficial and fan-made.</span>
   </footer>
@@ -515,7 +515,7 @@ const SAVES={mabutts:'MV',snow:'YB',jungle:'SB'};
 function drawSave(m){
   const a=$('#dl'), pre=SAVES[m.id], golf=m.id==='golf'; a.hidden=!pre&&!golf; a.toggleAttribute('download',!!pre);
   if (golf){
-    a.href='https://github.com/danielriddell21/rv-there-yet-golf-helper';
+    a.href='https://github.com/danielriddell21/rv-there-yet-collectibles/tree/trunk/golf-helper';
     a.textContent='⛳ Get the golf helper mod';
     a.title='Puts a lost ball back where you hit it, and saves your scores. Needs UE4SS.';
     return;
