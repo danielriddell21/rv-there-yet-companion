@@ -1,6 +1,6 @@
-# RV There Yet? Golf Helper
+# GolfBallReset
 
-A small mod for Golf Heaven in *RV There Yet?* — get a lost ball back, and pick a round up again after a crash.
+A small golf helper mod for Golf Heaven in *RV There Yet?* — get a lost ball back, and pick a round up again after a crash.
 
 **Download:** [GolfBallReset-v0.2.1.zip](https://github.com/danielriddell21/rv-there-yet-companion/releases/download/golf-v0.2.1/GolfBallReset-v0.2.1.zip)
 

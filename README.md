@@ -2,7 +2,7 @@
 
 Unofficial tools for *RV There Yet?*. The main one is a collectibles tracker — every hat, pair of glasses and cassette tape, placed on a road-trip map at the checkpoint or stretch of road where you'll find it.
 
-Also here: the [golf helper](mods/golf-helper/), a small mod for Golf Heaven that resets a lost ball and saves your scores.
+Also here: the [GolfBallReset](mods/GolfBallReset/), a small mod for Golf Heaven that resets a lost ball and saves your scores.
 
 **Live:** https://danielriddell21.github.io/rv-there-yet-companion/
 
@@ -26,7 +26,7 @@ Pick a stop on the map and use the download button in the bar below it. With "Al
 | Mt. Yurbuttsk | `YB-CP00` to `YB-CP14` |
 | St. Búttin Bay | `SB-CP00` to `SB-CP22` |
 
-Golf Heaven isn't included, but the [golf helper mod](mods/golf-helper/) can save and reload your scores there. To install, close the game, back up your save folder, and copy both files for each save you want (`MV-CP05.sav` and `MV-CP05.meta.sav`) into `%LOCALAPPDATA%\Ride\Saved\SaveGames\<Steam ID>\`. Full steps are in `INSTALL.txt` in the zip.
+Golf Heaven isn't included, but the [GolfBallReset mod](mods/GolfBallReset/) can save and reload your scores there. To install, close the game, back up your save folder, and copy both files for each save you want (`MV-CP05.sav` and `MV-CP05.meta.sav`) into `%LOCALAPPDATA%\Ride\Saved\SaveGames\<Steam ID>\`. Full steps are in `INSTALL.txt` in the zip.
 
 - Starting at a checkpoint may unlock its "reach checkpoint" achievement if you don't have it yet.
 - The saves contain no player data and don't touch `PlayerProgression--1.sav`, which holds your unlocks.
@@ -35,4 +35,4 @@ Golf Heaven isn't included, but the [golf helper mod](mods/golf-helper/) can sav
 
 ## Development
 
-The tracker is a single static page (`index.html`) with no build step. Open it locally or serve the folder with any static server. A push to `trunk` runs the tests (`.github/workflows/tests.yml`), and when they pass, `deploy-site.yml` beside it puts the page and `saves/` on GitHub Pages. The golf helper has its own [README](mods/golf-helper/README.md#development).
+The tracker is a single static page (`index.html`) with no build step. Open it locally or serve the folder with any static server. A push to `trunk` runs the tests (`.github/workflows/tests.yml`), and when they pass, `deploy-site.yml` beside it puts the page and `saves/` on GitHub Pages. GolfBallReset has its own [README](mods/GolfBallReset/README.md#development).
