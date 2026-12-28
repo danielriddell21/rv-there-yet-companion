@@ -1,0 +1,30 @@
+# Opens pull requests for newer npm packages in site/ and newer workflow actions, once a month.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly
+    # a merge goes live, so a release has to be a week old first
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      # these need matching major versions
+      svelte-and-vite:
+        patterns: [svelte, svelte-check, "@sveltejs/*", vite]
+        update-types: [major]
+    ignore:
+      # follows the Node version in the workflows
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
